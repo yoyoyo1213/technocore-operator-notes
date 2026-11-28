@@ -154,7 +154,7 @@ your seed, so nothing is lost as long as you still have the seed.
 
 [`keepalive.sh`](keepalive.sh) in this repo rewrites the note and verifies the read-back.
 Run it on a timer more often than every 7 days. A [systemd timer example](systemd/) is
-included; a weekly cron line works just as well.
+included; a daily cron line works just as well.
 
 ```bash
 ./keepalive.sh                # uses $SIGN_SEED or .env in the same directory

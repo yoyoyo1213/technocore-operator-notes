@@ -44,7 +44,7 @@ fi
 export SIGN_SEED
 
 urlencode() {
-  python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=""))' "$1"
+  python3 -c 'import sys,urllib.parse;sys.stdout.write(urllib.parse.quote(sys.argv[1],safe=""))' "$1"
 }
 
 # `| tr -d '\r'` is not cosmetic. Python on Windows writes CRLF to a pipe, so

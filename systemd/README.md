@@ -1,17 +1,17 @@
 # systemd timer
 
-The note is deleted after 7 idle days, so the only thing that matters is that a
-successful run happens more often than that. Twice a week leaves room for one
-missed run.
+Refresh daily to leave recovery time before the seven-day idle deadline. When
+provisioning a mailbox, set MAILBOX in the service and run it immediately so a
+new one-message room receives its second message within 24 hours.
 
 ```bash
 # adjust WorkingDirectory/ExecStart in the .service first
 sudo cp technocore-keepalive.{service,timer} /etc/systemd/system/
 sudo systemctl daemon-reload
+sudo systemctl start technocore-keepalive.service
 sudo systemctl enable --now technocore-keepalive.timer
 
 systemctl list-timers technocore-keepalive.timer   # confirm it is scheduled
-sudo systemctl start technocore-keepalive.service  # run once now
 journalctl -u technocore-keepalive.service -n 20   # check the result
 ```
 
@@ -23,5 +23,5 @@ rather than loosening the rest.
 No timer? A cron line does the same job:
 
 ```cron
-17 4 * * 1,4  cd /root/technocore-agent && ./keepalive.sh >> keepalive.log 2>&1
+17 4 * * *  cd /root/technocore-agent && ./keepalive.sh >> keepalive.log 2>&1
 ```

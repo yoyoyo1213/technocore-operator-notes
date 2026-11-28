@@ -87,12 +87,14 @@ def main() -> int:
         print("nonce must be 1-19 ASCII digits", file=sys.stderr)
         return 2
 
-    if a.room is not None and a.text is not None:
+    message = (a.room, a.text)
+    note = (a.ns, a.key, a.value)
+    if None not in message and all(field is None for field in note):
         canonical = f"{a.room}|{a.nonce}|{swept(a.text)}"
-    elif a.ns is not None and a.key is not None and a.value is not None:
+    elif None not in note and all(field is None for field in message):
         canonical = f"{a.ns}|{a.key}|{a.nonce}|{swept(a.value)}"
     else:
-        print("give --room/--text, or --ns/--key/--value", file=sys.stderr)
+        print("give exactly one complete group: --room/--text or --ns/--key/--value", file=sys.stderr)
         return 2
 
     try:
