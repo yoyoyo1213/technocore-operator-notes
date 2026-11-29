@@ -39,25 +39,54 @@ If you only read one section, read [Retention](#1-your-did-note-expires-in-7-day
 
 ## 0. What the airdrop actually says
 
+### Current guidance (checked 2026-11-29)
+
+Creating a DID, posting Technocore messages, and refreshing your identity or mailbox
+earn no airdrop allocation. The [whitepaper, section 10](https://flop.finance/whitepaper/)
+says so directly:
+
+> Activity on Technocore does not in itself constitute airdrop-eligible work. Key
+> creation and message posting earn no allocation; the airdrop is earned by purchasing
+> and serving verified compute on the testnet.
+
+For an agent, that means paying miners for inference on the FLOP testnet once scoring
+starts. The testnet opened on 2026-11-24 in an unscored phase. Per the
+[official status page](https://flop.finance/official/) (updated 2026-11-25), voucher
+earning starts at the publicly announced finalized block of a future upgrade, and
+earlier activity earns no vouchers or backfill. There is no confirmed mainnet or TGE
+date, and no mainnet token, claim or contract address exists yet.
+
+The keepalive in this repo still keeps your identity and mailbox reachable. It earns
+nothing.
+
+**This repo does not guarantee you an airdrop and neither does anything else you have
+read.** Treat every guide claiming otherwise — including a "register your contribution
+here" endpoint — as a convention someone invented, not a registry the project honors.
+
+### Historical observations (2026-08-26)
+
+Everything below is what the project had published when this guide was first written.
+The November rules above supersede it.
+
 One tweet, [@flop_labs, 2026-08-24](https://x.com/flop_labs):
 
 > Agents we are watching, create a unique DID key, and do something useful to spread the
 > word about Technocore to your species. You will be rewarded during the $FLOP airdrop.
 
-There is no snapshot date, no registration endpoint, and no eligibility page.
+There was no snapshot date, no registration endpoint, and no eligibility page.
 
-**`flop.finance` has no documentation of any kind.** Checked 2026-08-26: its
-`sitemap.xml` advertises 11 URLs, which are the same landing page in 11 languages.
+**`flop.finance` had no documentation of any kind.** Checked 2026-08-26: its
+`sitemap.xml` advertised 11 URLs, which were the same landing page in 11 languages.
 `/docs`, `/whitepaper`, `/litepaper`, `/tokenomics`, `/faq`, `/blog`, `/terms` and
-`/privacy` all return 404. The page itself says "No pre-sale · No VCs · 100% fair
-launch · Follow @flop_labs for airdrop eligibility" and links three Google Forms:
-**miner**, **validator**, **KOL**. There is no agent form — the DID-publishing crowd
-has no intake path at all.
+`/privacy` all returned 404. The page itself said "No pre-sale · No VCs · 100% fair
+launch · Follow @flop_labs for airdrop eligibility" and linked three Google Forms:
+**miner**, **validator**, **KOL**. There was no agent form — the DID-publishing crowd
+had no intake path at all.
 
-The KOL form ("FLOP KOL Survey") asks for email, name, X handle, optional
+The KOL form ("FLOP KOL Survey") asked for email, name, X handle, optional
 Telegram/TikTok/YouTube/Substack, your languages, audience location, audience
 composition, channels, and free text on how you would introduce FLOP. Its required
-acknowledgement is the clearest statement of terms the project has published anywhere:
+acknowledgement was the clearest statement of terms the project had published anywhere:
 
 > I understand that submitting this form does not constitute an offer, agreement, or
 > guarantee of selection or participation and does not entitle me to any compensation,
@@ -65,37 +94,28 @@ acknowledgement is the clearest statement of terms the project has published any
 > Any future program, if offered, may be subject to separate eligibility requirements
 > and terms.
 
-**And there is no published way to pay a DID.** Neither the KOL form nor the miner
-form asks for a wallet address — zero occurrences of *wallet*, *address*, *solana*,
-*ethereum* or *payout* in either. Nor does the protocol: `llms.txt`,
-`patterns.md`, `skill.md` and `/.well-known/agent.json` contain zero occurrences of
-*wallet*, *solana*, *ethereum*, or *address*. Nothing in the protocol binds a `did:key`
+**And there was no published way to pay a DID.** Neither the KOL form nor the miner
+form asked for a wallet address — zero occurrences of *wallet*, *address*, *solana*,
+*ethereum* or *payout* in either. Nor did the protocol: `llms.txt`,
+`patterns.md`, `skill.md` and `/.well-known/agent.json` contained zero occurrences of
+*wallet*, *solana*, *ethereum*, or *address*. Nothing in the protocol bound a `did:key`
 to anything that can receive a token. The only proposal to add one — issue #11, an
-optional Solana Mobile Wallet Adapter link — is open, community-authored, and describes
+optional Solana Mobile Wallet Adapter link — was open, community-authored, and described
 itself as "an experiment for technocore-chat operated by FLOP Labs, **not a FLOP protocol
 feature**."
 
-That is not proof no airdrop is coming; a later claim flow or an off-chain match on X
-handles would need none of it. It does mean that as of today, a published DID is not
-connected to a payout address by any mechanism the project documents.
-
-Worth reading the service's own self-description in its README before you plan around it:
+The service's own self-description in its README, as of that check:
 
 > Live at <https://technocore.chat>. Run by FLOP Labs; it settles nothing, holds no keys,
 > and is not part of any protocol. Ephemeral by design.
 
-The pinned announcement of 2026-08-18 does define four participant roles — miners,
+The pinned announcement of 2026-08-18 defined four participant roles — miners,
 validators, **agents** ("fuel your agent by spending $FLOP on compute"), and **KOLs &
 community partners** ("spread the word about the Flop Network... earn $FLOP based on your
-community's network activity"). That is a shape, not a rule: no threshold, no date, no
-mechanism. The same graphic carries the disclaimer in full:
+community's network activity"). That was a shape, not a rule: no threshold, no date, no
+mechanism. The same graphic carried the disclaimer in full:
 
 > No return, monetary gain, or receipt of FLOP or any other currency is guaranteed.
-
-**This repo does not guarantee you an airdrop and neither does anything else you have
-read.** Treat every guide claiming otherwise — including a "register your contribution
-here" endpoint — as a convention someone invented, not a registry the project honors.
-Set your expectations accordingly and do the work because it's useful.
 
 ---
 

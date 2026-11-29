@@ -99,11 +99,13 @@ refresh() { # refresh <path-under-/kv> <label> [soft]
       printf 'WARN %-28s write refused (namespace full? 400 note limit reached)\n' "$label" >&2
       return "$rc_fail"
     fi
-    die "$label: write failed (rate limited? the 429 body says how long to wait)" 2
+    printf 'WARN %s: write failed (rate limited? the 429 body says how long to wait)\n' "$label" >&2
+    return 2
   fi
   if ! got="$("${CURL[@]}" "$BASE/kv/$path" | note_value)"; then
     [ "$soft" = "1" ] && { printf 'WARN %-28s read-back failed\n' "$label" >&2; return "$rc_fail"; }
-    die "$label: read-back failed" 2
+    printf 'WARN %s: read-back failed\n' "$label" >&2
+    return 2
   fi
   if [ "$got" = "$VALUE" ]; then
     printf 'ok   %-28s %s\n' "$label" "$path"

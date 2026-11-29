@@ -104,8 +104,8 @@ def main() -> int:
         return 2
 
     sig_b64 = a.sig
-    if len(sig_b64) != 86:
-        print(f"signature is {len(sig_b64)} chars, expected 86", file=sys.stderr)
+    if not re.fullmatch(r"[A-Za-z0-9_-]{86}", sig_b64):
+        print("signature must be 86 unpadded base64url characters", file=sys.stderr)
         return 2
     try:
         sig = base64.urlsafe_b64decode(sig_b64 + "==")
